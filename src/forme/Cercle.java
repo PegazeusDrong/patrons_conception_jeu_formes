@@ -61,6 +61,10 @@ public class Cercle implements Forme{
         return false;
 
     }
+
+    public double getAire(){
+        return Math.PI * Math.pow(this.rayon,2); 
+    }
     
 
 

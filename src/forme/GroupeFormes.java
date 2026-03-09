@@ -24,4 +24,12 @@ public class GroupeFormes {
             f.afficheForme();
         }
     }
+
+    public double getAireTotale(){
+        double somme = 0;
+        for(Forme f :this.listeFormes){
+            somme += f.getAire();
+        }
+        return somme;
+    }
 }

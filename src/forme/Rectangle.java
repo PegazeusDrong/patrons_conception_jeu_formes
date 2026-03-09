@@ -70,6 +70,10 @@ public class Rectangle implements Forme{
         return this.hg_y + this.hauteur;
     }
 
+    public double getAire(){
+        return this.hauteur * this.largeur;
+    }
+
 
 
 

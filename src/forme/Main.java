@@ -16,6 +16,14 @@ public class Main {
             System.out.println(r1.touch(r2));
             System.out.println(c2.touch(r2));
             System.out.println(r2.touch(c2));
+
+            System.err.println("aire c1 : "+ c1.getAire());
+            System.err.println("aire c2 : "+ c2.getAire());
+            System.err.println("aire r1 : "+ r1.getAire());
+            System.err.println("aire r2 : "+ r2.getAire());
+
+            System.err.println("aire totale : "+ gf.getAireTotale());
+
             gf.afficheListeFormes();
     }
 }

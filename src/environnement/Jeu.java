@@ -7,7 +7,7 @@ public class Jeu {
     private GroupeFormes formesObstacles;
     private GroupeFormes formesJoueur;
 
-    private int nbCarreesJoueur;
+    private int nbRectanglesJoueur;
     private int nbCerclesJoueur;
 
     private int hauteurJeu = 100;
@@ -19,14 +19,14 @@ public class Jeu {
         this.init();
     }
 
-    public Jeu(GroupeFormes formesObstacles){
-        this.formesObstacles = formesObstacles;
-        this.init();
-    }
+    // public Jeu(GroupeFormes formesObstacles){
+    //     this.formesObstacles = formesObstacles;
+    //     this.init();
+    // }
 
     private void init(){
         this.formesJoueur = new GroupeFormes();
-        this.nbCarreesJoueur = 2;
+        this.nbRectanglesJoueur = 2;
         this.nbCerclesJoueur = 2;
         genererObstacles();
     }
@@ -36,6 +36,7 @@ public class Jeu {
     }
     private void genererObstacles(int nbRectangle,int nbCercles){
         // pt gerer les non colisions entre les pieces obstacles
+        // séparer en une strategie plus tard via le pattern eponyme
         for(int i = 0;i < nbRectangle;i++){
             int randomHauteur = (int)(Math.random() * (hauteurJeu / 2));
             int randomLargeur = (int)(Math.random() * (largeurJeu / 2));
@@ -56,6 +57,28 @@ public class Jeu {
     public void afficheObstacles(){
         this.formesObstacles.afficheListeFormes();
     }
+
+    public void placerCercleJoueur(int x,int y, int rayon){
+        if(this.nbCerclesJoueur > 0){
+            Cercle c = new Cercle(x, y, rayon);
+            this.formesJoueur.addForme(c);
+            this.nbCerclesJoueur--;
+        }
+    }
+
+    public void placerRectangleJoueur(int x,int y,int h,int l){
+        if(this.nbRectanglesJoueur > 0){
+            Rectangle r = new Rectangle(x, y, h, l);
+            this.formesJoueur.addForme(r);
+            this.nbRectanglesJoueur--;
+        } 
+    }
+
+    // fonction comptage de points
+    
+    // fonction vérification piece valide (+ potentielle suppression ?)
+
+    // fonction
     
 
     ///////////////
