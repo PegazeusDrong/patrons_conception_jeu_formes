@@ -8,6 +8,7 @@ public class Jeu extends AbstractModeleEcoutable{
 
     private GroupeFormes formesObstacles;
     private GroupeFormes formesJoueur;
+    private GroupeFormes formesPerdus;
 
     private int nbRectanglesJoueur;
     private int nbCerclesJoueur;
@@ -21,20 +22,29 @@ public class Jeu extends AbstractModeleEcoutable{
         this.init();
     }
 
+    public Jeu(int hauteurJeu,int largeurJeu){
+        this.hauteurJeu = hauteurJeu;
+        this.largeurJeu = largeurJeu;
+        this.formesObstacles = new GroupeFormes();
+        this.init();
+    }
+
     // public Jeu(GroupeFormes formesObstacles){
     //     this.formesObstacles = formesObstacles;
     //     this.init();
     // }
 
     private void init(){
+        this.formesPerdus = new GroupeFormes();
         this.formesJoueur = new GroupeFormes();
         this.nbRectanglesJoueur = 2;
         this.nbCerclesJoueur = 2;
         genererObstacles();
+        this.fireChangement();
     }
 
     private void genererObstacles(){
-        this.genererObstacles(2,2);
+        this.genererObstacles(2,4);
     }
     private void genererObstacles(int nbRectangle,int nbCercles){
         // pt gerer les non colisions entre les pieces obstacles
@@ -54,6 +64,7 @@ public class Jeu extends AbstractModeleEcoutable{
             Cercle c = new Cercle(randomX, randomY, randomRayon);
             this.formesObstacles.addForme(c);
         }
+        
     }
 
     public void afficheObstacles(){
@@ -63,21 +74,51 @@ public class Jeu extends AbstractModeleEcoutable{
     public void placerCercleJoueur(int x,int y, int rayon){
         if(this.nbCerclesJoueur > 0){
             Cercle c = new Cercle(x, y, rayon);
-            this.formesJoueur.addForme(c);
-            this.nbCerclesJoueur--;
+            if(this.formesJoueur.isPlacable(c)){
+                this.formesJoueur.addForme(c);
+                this.nbCerclesJoueur--;
+                this.fireChangement();
+            }
+        }
+        if(!canPlayerPlay()){
+            this.getScore();
         }
     }
 
     public void placerRectangleJoueur(int x,int y,int h,int l){
         if(this.nbRectanglesJoueur > 0){
             Rectangle r = new Rectangle(x, y, h, l);
-            this.formesJoueur.addForme(r);
-            this.nbRectanglesJoueur--;
+            if(this.formesJoueur.isPlacable(r)){
+                this.formesJoueur.addForme(r);
+                this.nbRectanglesJoueur--;
+                this.fireChangement();
+            }
         } 
+        if(!canPlayerPlay()){
+            this.getScore();
+        }
     }
 
     public double getScore(){
+        for (Forme f : this.formesJoueur.getFormes()){
+            for(Forme obs : this.formesObstacles.getFormes()){
+                if(obs.touch(f)){
+                    this.formesJoueur.delForme(f);
+                    this.formesPerdus.addForme(f);
+                    System.out.println("piece effacee");
+                    continue;
+                }
+            }
+        }
         return this.formesObstacles.getAireTotale();
+    }
+
+    public boolean canPlayerPlay(){
+        if(this.nbCerclesJoueur == 0 && this.nbRectanglesJoueur == 0){
+            return false;
+        }
+        return true;
+
     }
 
     
@@ -95,5 +136,25 @@ public class Jeu extends AbstractModeleEcoutable{
 
     public List<Forme> getFormesObstacles(){
         return this.formesObstacles.getFormes();
+    }
+
+    public List<Forme> getFormesPerdus(){
+        return this.formesPerdus.getFormes();
+    }
+
+    public int getHauteurJeu(){
+        return this.hauteurJeu;
+    }
+
+    public int getLargeurJeu(){
+        return this.largeurJeu;
+    }
+
+    public int getNbRectanglesJoueur(){
+        return this.nbRectanglesJoueur;
+    }
+
+    public int getNbCerclesJoueur(){
+        return this.nbCerclesJoueur;
     }
 }

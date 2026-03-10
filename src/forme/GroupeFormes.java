@@ -12,7 +12,9 @@ public class GroupeFormes {
     }
 
     public void addForme(Forme f){
-        this.listeFormes.add(f);
+        if(this.isPlacable(f)){
+            this.listeFormes.add(f);
+        }
     }
 
     public void delForme(Forme f){
@@ -35,6 +37,15 @@ public class GroupeFormes {
 
     public List<Forme> getFormes(){
         return this.listeFormes;
+    }
+
+    public boolean isPlacable(Forme f){
+        for (Forme f2 : this.listeFormes){
+            if(f.touch(f2)){
+                return false;
+            }
+        }
+        return true;
     }
 
 }

@@ -12,10 +12,15 @@ import java.awt.event.ActionEvent.*;
 public class VueJeu extends JPanel implements EcouteurModele{
 
     private Jeu jeu;
-    private int DIM = 100;
-    
+    private int h_DIM = 100;
+    private int l_DIM = 100;
+
     public VueJeu(Jeu jeu){
         this.jeu = jeu;
+        this.h_DIM = jeu.getHauteurJeu();
+        this.l_DIM = jeu.getLargeurJeu();
+
+        setBorder(BorderFactory.createLineBorder(Color.BLACK,3));
     }
 
     public void modeleMisAJour(){
@@ -24,13 +29,17 @@ public class VueJeu extends JPanel implements EcouteurModele{
 
     @Override
     public void paintComponent(Graphics g){
-        setPreferredSize(new Dimension(DIM,DIM));
+        setPreferredSize(new Dimension(h_DIM,l_DIM));
         g.setColor(Color.RED);
         for (Forme obs : this.jeu.getFormesObstacles()){
             paintForme(g,obs);
         }
         g.setColor(Color.blue);
         for (Forme j : this.jeu.getFormesJoueurs()){
+            paintForme(g,j);
+        }
+        g.setColor(Color.MAGENTA);
+        for (Forme j : this.jeu.getFormesPerdus()){
             paintForme(g,j);
         }
     }
@@ -45,11 +54,11 @@ public class VueJeu extends JPanel implements EcouteurModele{
     }
 
     private void paintForme(Graphics g,Rectangle r){
-        g.fillRect(r.getX() * 2, r.getY() * 2, r.getLargeur() * 2, r.getHauteur() * 2);
+        g.fillRect(r.getX(), r.getY(), r.getLargeur(), r.getHauteur());
     }
 
     private void paintForme(Graphics g,Cercle c){
-        g.fillOval(c.getX() * 2, c.getY() * 2, (int)c.getRayon() * 2, (int)c.getRayon() * 2);
+        g.fillOval(c.getX(), c.getY(), (int)c.getRayon(), (int)c.getRayon());
     }
 
 

@@ -21,38 +21,36 @@ public class Rectangle implements Forme{
     }
 
 
-    public boolean touch(Cercle c){
-        /// Calcul du point du rectangle le plus proche du cercle
-        int bestX;
-        int bestY; 
-        
-        if(c.getX() < this.getX()){
-            bestX = this.getX();
+    @Override
+    public boolean touch(Forme f){
+        if (f instanceof Rectangle){
+            return this.touch((Rectangle)f);
         }
-        else if(c.getX() > this.getXBD()){
-            bestX = this.getXBD();
-        }
-        else{
-            bestX = c.getX();
-        }
-
-        if(c.getY() < this.getY()){
-            bestY = this.getY();
-        }
-        else if(c.getY() > this.getYBD()){
-            bestY = this.getYBD();
-        }
-        else{
-            bestY = c.getY();
-        }
-
-        double dist = Math.sqrt(Math.pow(bestX - c.getX(),2) + Math.pow(bestY - c.getY(),2));
-
-        if(dist <= c.getRayon()){
-            return true;
+        else if (f instanceof Cercle){
+            return this.touch((Cercle) f);
         }
         return false;
+    }
 
+
+    public boolean touch(Cercle c){
+        int cx = c.getX(); // centre du cercle
+        int cy = c.getY();
+        int r = c.getRayon();
+
+        int rectX1 = this.hg_x;
+        int rectY1 = this.hg_y;
+        int rectX2 = this.hg_x + this.largeur;
+        int rectY2 = this.hg_y + this.hauteur;
+
+        // point le plus proche du centre du cercle
+        int closestX = Math.max(rectX1, Math.min(cx, rectX2));
+        int closestY = Math.max(rectY1, Math.min(cy, rectY2));
+
+        double dx = cx - closestX;
+        double dy = cy - closestY;
+
+        return (dx*dx + dy*dy) <= (r*r);
     }
 
     public boolean touch(Rectangle r){

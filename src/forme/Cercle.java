@@ -19,6 +19,7 @@ public class Cercle implements Forme{
         System.out.println("cercle de centre ("+this.x+','+this.y+") et de rayon "+this.rayon);
     }
 
+    
     public boolean touch(Cercle f){
         double dist = Math.sqrt(Math.pow(this.x - f.getX(),2) + Math.pow(this.y - f.getY(),2));
         System.out.println("distance entre les cercles : " + dist);
@@ -28,38 +29,35 @@ public class Cercle implements Forme{
         return true;
     }
 
-    public boolean touch(Rectangle r){
-        /// Calcul du point du rectangle le plus proche du cercle
-        int bestX;
-        int bestY; 
-        
-        if(this.getX() < r.getX()){
-            bestX = r.getX();
+    @Override
+    public boolean touch(Forme f){
+        if (f instanceof Rectangle){
+            return this.touch((Rectangle)f);
         }
-        else if(this.getX() > r.getXBD()){
-            bestX = r.getXBD();
-        }
-        else{
-            bestX = this.getX();
-        }
-
-        if(this.getY() < r.getY()){
-            bestY = r.getY();
-        }
-        else if(this.getY() > r.getYBD()){
-            bestY = r.getYBD();
-        }
-        else{
-            bestY = this.getY();
-        }
-
-        double dist = Math.sqrt(Math.pow(bestX - this.getX(),2) + Math.pow(bestY - this.getY(),2));
-
-        if(dist <= this.getRayon()){
-            return true;
+        else if (f instanceof Cercle){
+            return this.touch((Cercle) f);
         }
         return false;
+    }
 
+    public boolean touch(Rectangle r){
+        int cx = this.getX(); // centre du cercle
+        int cy = this.getY();
+        int ray = this.getRayon();
+
+        int rectX1 = r.getX();
+        int rectY1 = r.getY();
+        int rectX2 = r.getXBD();
+        int rectY2 = r.getYBD();
+
+        // point le plus proche du centre du cercle
+        int closestX = Math.max(rectX1, Math.min(cx, rectX2));
+        int closestY = Math.max(rectY1, Math.min(cy, rectY2));
+
+        double dx = cx - closestX;
+        double dy = cy - closestY;
+
+        return (dx*dx + dy*dy) <= (ray*ray);
     }
 
     public double getAire(){
@@ -80,7 +78,7 @@ public class Cercle implements Forme{
         return this.y;
     }
 
-    public double getRayon(){
+    public int getRayon(){
         return this.rayon;
     }
 

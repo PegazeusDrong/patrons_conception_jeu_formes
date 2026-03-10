@@ -11,27 +11,59 @@ public class JeuGUI extends JFrame implements ActionListener{
 
     public Jeu jeu;
     public VueJeu vue;
+    public VueInfos vueInfos;
     public JButton suivant;
+
+    private int h_DIM;
+    private int l_DIM;
+
+
+    private JButton RectangleBouton;
+    private JButton CercleBouton;
+    private ControleurPlacementPieces controleur;
     
     public JeuGUI(Jeu jeu){
         super();
         this.jeu = jeu;
-        this.vue = new VueJeu(this.jeu);
-        this.jeu.ajoutEcouteur(this.vue);
-        this.add(this.vue, BorderLayout.CENTER);
-        this.setSize(500, 500);
-        this.setLocation(500, 300);
-        this.setVisible(true);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.init();
+        
     }
 
     public JeuGUI(){
         super();
         this.jeu = new Jeu();
+        this.init();
+    }
+
+    private void init(){
+        this.h_DIM = this.jeu.getHauteurJeu();
+        this.l_DIM = this.jeu.getLargeurJeu();
+
+        // Vues et coordinations avec le jeu
         this.vue = new VueJeu(this.jeu);
+        this.vueInfos = new VueInfos(jeu);
         this.jeu.ajoutEcouteur(this.vue);
+        this.jeu.ajoutEcouteur(this.vueInfos);
+
+
+        ControleurPlacementPieces controleur = new ControleurPlacementPieces(this.jeu);
+        this.vue.addMouseListener(controleur);
+        this.vue.addMouseMotionListener(controleur);
+
+        JButton RectangleBouton = new JButton("Placer un rectangle");
+        JButton CercleBouton = new JButton("Placer un Cercle");
+
+        RectangleBouton.addActionListener(e->controleur.setMode(ControleurPlacementPieces.Mode_RECT));
+        CercleBouton.addActionListener(e->controleur.setMode(ControleurPlacementPieces.Mode_CERCLE));
+
+        JPanel boutonsPanel = new JPanel();
+        boutonsPanel.add(RectangleBouton);
+        boutonsPanel.add(CercleBouton);
+        boutonsPanel.add(this.vueInfos);
+        this.add(boutonsPanel,BorderLayout.NORTH);
+
         this.add(this.vue, BorderLayout.CENTER);
-        this.setSize(500, 500);
+        this.setSize(this.h_DIM, this.l_DIM);
         this.setLocation(500, 300);
         this.setVisible(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
