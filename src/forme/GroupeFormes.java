@@ -5,10 +5,10 @@ import java.util.*;
 public class GroupeFormes {
     //En faire 2, un groupe par type.
 
-    private Set<Forme> listeFormes;
+    private List<Forme> listeFormes;
 
     public GroupeFormes(){
-        this.listeFormes = new HashSet<Forme>();
+        this.listeFormes = new ArrayList<Forme>();
     }
 
     public void addForme(Forme f){
@@ -32,4 +32,9 @@ public class GroupeFormes {
         }
         return somme;
     }
+
+    public List<Forme> getFormes(){
+        return this.listeFormes;
+    }
+
 }

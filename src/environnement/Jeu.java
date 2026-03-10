@@ -1,8 +1,10 @@
 package environnement;
 
 import forme.*;
+import mvc.*;
+import java.util.*;
 
-public class Jeu {
+public class Jeu extends AbstractModeleEcoutable{
 
     private GroupeFormes formesObstacles;
     private GroupeFormes formesJoueur;
@@ -74,22 +76,24 @@ public class Jeu {
         } 
     }
 
-    // fonction comptage de points
+    public double getScore(){
+        return this.formesObstacles.getAireTotale();
+    }
+
     
     // fonction vérification piece valide (+ potentielle suppression ?)
 
-    // fonction
     
 
     ///////////////
     /// Getters ///
     ///////////////
 
-    public GroupeFormes getFormesJoueurs(){
-        return this.formesJoueur;
+    public List<Forme> getFormesJoueurs(){
+        return this.formesJoueur.getFormes();
     }
 
-    public GroupeFormes getFormesObstacles(){
-        return this.formesObstacles;
+    public List<Forme> getFormesObstacles(){
+        return this.formesObstacles.getFormes();
     }
 }
