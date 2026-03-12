@@ -19,17 +19,18 @@ public class VueJeu extends JPanel implements EcouteurModele{
         this.jeu = jeu;
         this.h_DIM = jeu.getHauteurJeu();
         this.l_DIM = jeu.getLargeurJeu();
+        setPreferredSize(new Dimension(h_DIM,l_DIM));
 
         setBorder(BorderFactory.createLineBorder(Color.BLACK,3));
     }
 
     public void modeleMisAJour(){
-        this.paintComponent(this.getGraphics());
+        this.repaint();
+        //this.paintComponent(this.getGraphics());
     }
 
     @Override
     public void paintComponent(Graphics g){
-        setPreferredSize(new Dimension(h_DIM,l_DIM));
         g.setColor(Color.RED);
         for (Forme obs : this.jeu.getFormesObstacles()){
             paintForme(g,obs);
@@ -58,7 +59,8 @@ public class VueJeu extends JPanel implements EcouteurModele{
     }
 
     private void paintForme(Graphics g,Cercle c){
-        g.fillOval(c.getX(), c.getY(), (int)c.getRayon(), (int)c.getRayon());
+        int r = c.getRayon();
+        g.fillOval(c.getX() - r, c.getY() - r, 2* (int)r, 2*(int)r);
     }
 
 

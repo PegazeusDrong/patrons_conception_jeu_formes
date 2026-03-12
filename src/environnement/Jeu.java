@@ -80,9 +80,8 @@ public class Jeu extends AbstractModeleEcoutable{
                 this.fireChangement();
             }
         }
-        if(!canPlayerPlay()){
-            this.getScore();
-        }
+        detectFin();
+        
     }
 
     public void placerRectangleJoueur(int x,int y,int h,int l){
@@ -94,23 +93,38 @@ public class Jeu extends AbstractModeleEcoutable{
                 this.fireChangement();
             }
         } 
+        detectFin();
+    }
+
+    private void detectFin(){
         if(!canPlayerPlay()){
+            System.out.println("Fin du jeu détecté, on passe au score !");
             this.getScore();
         }
     }
 
     public double getScore(){
+
+        Set<Forme> aSupprimer = new HashSet<>();
+
         for (Forme f : this.formesJoueur.getFormes()){
             for(Forme obs : this.formesObstacles.getFormes()){
                 if(obs.touch(f)){
-                    this.formesJoueur.delForme(f);
+                    aSupprimer.add(f);
                     this.formesPerdus.addForme(f);
                     System.out.println("piece effacee");
                     continue;
                 }
             }
         }
-        return this.formesObstacles.getAireTotale();
+        for(Forme f : aSupprimer){
+            this.formesJoueur.delForme(f);
+        }
+        this.fireChangement();
+
+        double score = this.formesObstacles.getAireTotale();
+        System.out.println(score);
+        return score;
     }
 
     public boolean canPlayerPlay(){

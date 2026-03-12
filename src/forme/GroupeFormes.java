@@ -42,9 +42,12 @@ public class GroupeFormes {
     public boolean isPlacable(Forme f){
         for (Forme f2 : this.listeFormes){
             if(f.touch(f2)){
+                System.out.println("piece impossible a poser !");
+                System.out.println("impossible entre : "+ f + " et " + f2);
                 return false;
             }
         }
+        System.out.println("pièce posée !");
         return true;
     }
 

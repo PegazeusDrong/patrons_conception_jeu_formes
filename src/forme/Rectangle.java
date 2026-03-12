@@ -20,6 +20,12 @@ public class Rectangle implements Forme{
         + ","+ this.hg_y +"), de hauteur "+this.hauteur+" et de largeur "+this.largeur);
     }
 
+    public String toString(){
+        return "Rectangle de point haut gauche ("+ this.hg_x
+        + ","+ this.hg_y +"), de hauteur "+this.hauteur+" et de largeur "+this.largeur;
+    }
+
+
 
     @Override
     public boolean touch(Forme f){
@@ -34,23 +40,25 @@ public class Rectangle implements Forme{
 
 
     public boolean touch(Cercle c){
-        int cx = c.getX(); // centre du cercle
+
+        int cx = c.getX();      // centre du cercle
         int cy = c.getY();
-        int r = c.getRayon();
+        int ray = c.getRayon();
 
-        int rectX1 = this.hg_x;
+        int rectX1 = this.hg_x;      // coin haut gauche
         int rectY1 = this.hg_y;
-        int rectX2 = this.hg_x + this.largeur;
-        int rectY2 = this.hg_y + this.hauteur;
 
-        // point le plus proche du centre du cercle
+        int rectX2 = this.getXBD();    // coin bas droit
+        int rectY2 = this.getYBD();
+
+        // point du rectangle le plus proche du centre du cercle
         int closestX = Math.max(rectX1, Math.min(cx, rectX2));
         int closestY = Math.max(rectY1, Math.min(cy, rectY2));
 
-        double dx = cx - closestX;
-        double dy = cy - closestY;
+        int dx = cx - closestX;
+        int dy = cy - closestY;
 
-        return (dx*dx + dy*dy) <= (r*r);
+        return dx*dx + dy*dy <= ray*ray;
     }
 
     public boolean touch(Rectangle r){

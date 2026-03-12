@@ -19,10 +19,14 @@ public class Cercle implements Forme{
         System.out.println("cercle de centre ("+this.x+','+this.y+") et de rayon "+this.rayon);
     }
 
+    public String toString(){
+        return "cercle de centre ("+this.x+','+this.y+") et de rayon "+this.rayon;
+    }
+
     
     public boolean touch(Cercle f){
         double dist = Math.sqrt(Math.pow(this.x - f.getX(),2) + Math.pow(this.y - f.getY(),2));
-        System.out.println("distance entre les cercles : " + dist);
+        //System.out.println("distance entre les cercles : " + dist);
         if(dist > (f.getRayon() + this.rayon)){
             return false;
         }
@@ -41,23 +45,25 @@ public class Cercle implements Forme{
     }
 
     public boolean touch(Rectangle r){
-        int cx = this.getX(); // centre du cercle
-        int cy = this.getY();
-        int ray = this.getRayon();
 
-        int rectX1 = r.getX();
+        int cx = this.x;      // centre du cercle
+        int cy = this.y;
+        int ray = this.rayon;
+
+        int rectX1 = r.getX();      // coin haut gauche
         int rectY1 = r.getY();
-        int rectX2 = r.getXBD();
+
+        int rectX2 = r.getXBD();    // coin bas droit
         int rectY2 = r.getYBD();
 
-        // point le plus proche du centre du cercle
+        // point du rectangle le plus proche du centre du cercle
         int closestX = Math.max(rectX1, Math.min(cx, rectX2));
         int closestY = Math.max(rectY1, Math.min(cy, rectY2));
 
-        double dx = cx - closestX;
-        double dy = cy - closestY;
+        int dx = cx - closestX;
+        int dy = cy - closestY;
 
-        return (dx*dx + dy*dy) <= (ray*ray);
+        return dx*dx + dy*dy <= ray*ray;
     }
 
     public double getAire(){
