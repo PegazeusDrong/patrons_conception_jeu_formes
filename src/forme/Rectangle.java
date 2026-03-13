@@ -94,14 +94,17 @@ public class Rectangle extends AbstractModeleEcoutable implements Forme{
     public void setCoord(int hg_x,int hg_y){
         this.hg_x = hg_x;
         this.hg_y = hg_y;
+        this.fireChangement();
     }
 
     public void setHauteur(int hauteur){
         this.hauteur = hauteur;
+        this.fireChangement();
     }
 
     public void setLargeur(int largeur){
         this.largeur = largeur;
+        this.fireChangement();
     }
 
     /////////////

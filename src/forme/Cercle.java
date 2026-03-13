@@ -97,10 +97,12 @@ public class Cercle extends AbstractModeleEcoutable implements Forme{
     public void setCoord(int x, int y){
         this.x = x;
         this.y = y;
+        this.fireChangement();
     }
 
     public void setRayon(int rayon){
         this.rayon = rayon;
+        this.fireChangement();
     }
     
 }
