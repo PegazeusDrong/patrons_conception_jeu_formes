@@ -1,5 +1,9 @@
 package forme;
-public class Rectangle implements Forme{
+
+
+import mvc.AbstractModeleEcoutable;
+
+public class Rectangle extends AbstractModeleEcoutable implements Forme{
     private int hg_x;
     private int hg_y;
     private int hauteur;

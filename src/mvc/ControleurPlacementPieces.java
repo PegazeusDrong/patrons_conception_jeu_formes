@@ -9,7 +9,7 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
     public static final int Mode_RECT = 0;
     public static final int Mode_CERCLE = 1;
 
-    private int mode = Mode_RECT;
+    private int mode = Mode_RECT; // remplacer ce truc par des STATES
 
     private Jeu jeu;
 

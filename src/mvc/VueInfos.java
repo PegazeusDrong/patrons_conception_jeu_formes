@@ -17,7 +17,13 @@ public class VueInfos extends JLabel implements EcouteurModele{
     }
     
     private void MAJTexte(){
-        setText("Rectangles : " + jeu.getNbRectanglesJoueur() + 
-        " | Cercles : "+ jeu.getNbCerclesJoueur());
+        boolean fini = jeu.getEstJeuFini();
+        if(fini){
+            setText("Score final : " + this.jeu.getScore());
+        }
+        else{
+            setText("Rectangles : " + jeu.getNbRectanglesJoueur() + 
+            " | Cercles : "+ jeu.getNbCerclesJoueur());
+        }
     }
 }

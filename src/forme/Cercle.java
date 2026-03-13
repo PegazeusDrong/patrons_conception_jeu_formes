@@ -2,7 +2,9 @@ package forme;
 
 import java.util.*;
 
-public class Cercle implements Forme{
+import mvc.AbstractModeleEcoutable;
+
+public class Cercle extends AbstractModeleEcoutable implements Forme{
     
     private int rayon;
     private int x;

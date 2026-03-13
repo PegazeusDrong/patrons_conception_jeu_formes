@@ -16,6 +16,8 @@ public class Jeu extends AbstractModeleEcoutable{
     private int hauteurJeu = 100;
     private int largeurJeu = 100;
 
+    private boolean estJeuFini = false;
+
     
     public Jeu(){
         this.formesObstacles = new GroupeFormes();
@@ -100,6 +102,7 @@ public class Jeu extends AbstractModeleEcoutable{
         if(!canPlayerPlay()){
             System.out.println("Fin du jeu détecté, on passe au score !");
             this.getScore();
+            this.fireChangement();
         }
     }
 
@@ -120,7 +123,9 @@ public class Jeu extends AbstractModeleEcoutable{
         for(Forme f : aSupprimer){
             this.formesJoueur.delForme(f);
         }
-        this.fireChangement();
+
+        this.estJeuFini = true;
+        
 
         double score = this.formesObstacles.getAireTotale();
         System.out.println(score);
@@ -170,5 +175,9 @@ public class Jeu extends AbstractModeleEcoutable{
 
     public int getNbCerclesJoueur(){
         return this.nbCerclesJoueur;
+    }
+
+    public boolean getEstJeuFini(){
+        return this.estJeuFini;
     }
 }

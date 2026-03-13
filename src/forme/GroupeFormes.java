@@ -2,7 +2,9 @@ package forme;
 
 import java.util.*;
 
-public class GroupeFormes {
+import mvc.AbstractModeleEcoutable;
+
+public class GroupeFormes extends AbstractModeleEcoutable{
     //En faire 2, un groupe par type.
 
     private List<Forme> listeFormes;

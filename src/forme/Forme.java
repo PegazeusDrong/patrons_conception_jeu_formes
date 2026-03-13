@@ -1,5 +1,8 @@
 package forme;
-public interface Forme {
+
+import mvc.ModeleEcoutable;
+
+public interface Forme extends ModeleEcoutable{
     public void afficheForme();
     public boolean touch(Forme f);
     public double getAire();
