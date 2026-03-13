@@ -53,4 +53,6 @@ public class GroupeFormes extends AbstractModeleEcoutable{
         return true;
     }
 
+    
+
 }

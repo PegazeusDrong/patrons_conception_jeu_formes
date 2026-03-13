@@ -73,29 +73,35 @@ public class Jeu extends AbstractModeleEcoutable{
         this.formesObstacles.afficheListeFormes();
     }
 
+    ////
+    // gestion de placement des formes
+
     public void placerCercleJoueur(int x,int y, int rayon){
         if(this.nbCerclesJoueur > 0){
-            Cercle c = new Cercle(x, y, rayon);
-            if(this.formesJoueur.isPlacable(c)){
-                this.formesJoueur.addForme(c);
-                this.nbCerclesJoueur--;
-                this.fireChangement();
-            }
+            if(rayon >= 1){
+                Cercle c = new Cercle(x, y, rayon);
+                if(this.formesJoueur.isPlacable(c)){
+                    this.formesJoueur.addForme(c);
+                    this.nbCerclesJoueur--;
+                    this.fireChangement();
+                }
+                detectFin();
+            }            
         }
-        detectFin();
-        
     }
 
     public void placerRectangleJoueur(int x,int y,int h,int l){
         if(this.nbRectanglesJoueur > 0){
-            Rectangle r = new Rectangle(x, y, h, l);
-            if(this.formesJoueur.isPlacable(r)){
-                this.formesJoueur.addForme(r);
-                this.nbRectanglesJoueur--;
-                this.fireChangement();
-            }
+            if(h >= 1 && l >= 1){
+                Rectangle r = new Rectangle(x, y, h, l);
+                if(this.formesJoueur.isPlacable(r)){
+                    this.formesJoueur.addForme(r);
+                    this.nbRectanglesJoueur--;
+                    this.fireChangement();
+                }
+                detectFin();
+            }  
         } 
-        detectFin();
     }
 
     private void detectFin(){
