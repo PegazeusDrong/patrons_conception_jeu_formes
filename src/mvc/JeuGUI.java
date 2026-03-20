@@ -6,6 +6,9 @@ import java.awt.event.*;
 import java.awt.event.ActionEvent.*;
 
 import environnement.*;
+import optionsMode.Mode;
+import optionsMode.ModeCercle;
+import optionsMode.ModeRectangle;
 
 public class JeuGUI extends JFrame implements ActionListener{
 
@@ -53,8 +56,8 @@ public class JeuGUI extends JFrame implements ActionListener{
         JButton RectangleBouton = new JButton("Placer un rectangle");
         JButton CercleBouton = new JButton("Placer un Cercle");
 
-        RectangleBouton.addActionListener(e->controleur.setMode(ControleurPlacementPieces.Mode_RECT));
-        CercleBouton.addActionListener(e->controleur.setMode(ControleurPlacementPieces.Mode_CERCLE));
+        RectangleBouton.addActionListener(e->controleur.setMode(new ModeRectangle(jeu)));
+        CercleBouton.addActionListener(e->controleur.setMode(new ModeCercle(jeu)));
 
         JPanel boutonsPanel = new JPanel();
         boutonsPanel.add(RectangleBouton);
