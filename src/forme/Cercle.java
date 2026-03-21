@@ -6,11 +6,11 @@ import mvc.AbstractModeleEcoutable;
 
 public class Cercle extends AbstractModeleEcoutable implements Forme{
     
-    private int rayon;
+    private double rayon;
     private int x;
     private int y;
 
-    public Cercle(int x,int y, int rayon){
+    public Cercle(int x,int y, double rayon){
         this.x = x;
         this.y = y;
         this.rayon = rayon;
@@ -50,7 +50,7 @@ public class Cercle extends AbstractModeleEcoutable implements Forme{
 
         int cx = this.x;      // centre du cercle
         int cy = this.y;
-        int ray = this.rayon;
+        double ray = this.rayon;
 
         int rectX1 = r.getX();      // coin haut gauche
         int rectY1 = r.getY();
@@ -86,7 +86,7 @@ public class Cercle extends AbstractModeleEcoutable implements Forme{
         return this.y;
     }
 
-    public int getRayon(){
+    public double getRayon(){
         return this.rayon;
     }
 

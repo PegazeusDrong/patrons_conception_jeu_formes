@@ -6,6 +6,7 @@ import java.awt.event.MouseEvent;
 import Command.CommandHandler;
 import Command.RectCreateCommand;
 import environnement.Jeu;
+import mvc.VueJeu;
 
 public class ModeRectangle extends ModePlacement {
 
@@ -43,10 +44,29 @@ public class ModeRectangle extends ModePlacement {
         int y;
         x = Math.min(xDepart,xFin);
         y = Math.min(yDepart, yFin);
+        this.jeu.setDraggedNull();
         handler.execute(new RectCreateCommand(x, y, hauteur, largeur), jeu);
 
         
     }
+
+    @Override
+    public void actionDragged(MouseEvent e, CommandHandler handler){
+        if(placement){
+            int xFin = e.getX();
+            int yFin = e.getY();
+
+            int largeur = Math.abs(xFin - xDepart);
+            int hauteur = Math.abs(yFin - yDepart);
+
+            int x;
+            int y;
+            x = Math.min(xDepart,xFin);
+            y = Math.min(yDepart, yFin);
+            this.jeu.setDraggedRect(x, y, hauteur, largeur);
+        }
+    }
+
     @Override
     public void paint(Graphics g) {
         // TODO Auto-generated method stub

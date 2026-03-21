@@ -47,7 +47,7 @@ public class Rectangle extends AbstractModeleEcoutable implements Forme{
 
         int cx = c.getX();      // centre du cercle
         int cy = c.getY();
-        int ray = c.getRayon();
+        double ray = c.getRayon();
 
         int rectX1 = this.hg_x;      // coin haut gauche
         int rectY1 = this.hg_y;

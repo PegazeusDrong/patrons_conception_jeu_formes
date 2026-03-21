@@ -18,6 +18,9 @@ public class Jeu extends AbstractModeleEcoutable{
 
     private boolean estJeuFini = false;
 
+    // gestion d'une piece a placer (mode dragged)
+    private Forme draggedForme = null;
+
     
     public Jeu(){
         this.formesObstacles = new GroupeFormes();
@@ -146,6 +149,21 @@ public class Jeu extends AbstractModeleEcoutable{
 
     }
 
+    public void setDraggedRect(int x,int y,int hauteur,int largeur){
+        this.draggedForme = new Rectangle(x, y, hauteur, largeur);
+        this.fireChangement();
+    }
+
+    public void setDraggedCercle(int x,int y,double rayon){
+        this.draggedForme = new Cercle(x, y, rayon);
+        this.fireChangement();
+    }
+
+    public void setDraggedNull(){
+        this.draggedForme = null;
+        this.fireChangement();
+    }
+
     
     // fonction vérification piece valide (+ potentielle suppression ?)
 
@@ -186,4 +204,9 @@ public class Jeu extends AbstractModeleEcoutable{
     public boolean getEstJeuFini(){
         return this.estJeuFini;
     }
+
+    public Forme getDraggedForme(){
+        return this.draggedForme;
+    }
+
 }

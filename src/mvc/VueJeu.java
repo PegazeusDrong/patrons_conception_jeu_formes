@@ -31,6 +31,11 @@ public class VueJeu extends JPanel implements EcouteurModele{
 
     @Override
     public void paintComponent(Graphics g){
+        super.paintComponent(g);
+        if(jeu.getDraggedForme() != null){
+            g.setColor(Color.LIGHT_GRAY);
+            paintForme(g, jeu.getDraggedForme());
+        }
         g.setColor(Color.RED);
         for (Forme obs : this.jeu.getFormesObstacles()){
             paintForme(g,obs);
@@ -59,7 +64,7 @@ public class VueJeu extends JPanel implements EcouteurModele{
     }
 
     private void paintForme(Graphics g,Cercle c){
-        int r = c.getRayon();
+        int r = (int)c.getRayon();
         g.fillOval(c.getX() - r, c.getY() - r, 2* (int)r, 2*(int)r);
     }
 

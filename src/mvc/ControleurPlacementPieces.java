@@ -13,6 +13,7 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
     private Mode mode; // remplacer ce truc par des STATES
 
     private Jeu jeu;
+    private VueJeu vue;
 
     private int xDepart;
     private int yDepart;
@@ -23,9 +24,10 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
 
     private CommandHandler handler = new CommandHandler();
 
-    public ControleurPlacementPieces(Jeu jeu){
+    public ControleurPlacementPieces(Jeu jeu,VueJeu vue){
         this.jeu = jeu;
         this.mode = new ModeRectangle(jeu);
+        this.vue = vue;
     }
 
     public void setMode(Mode mode){
@@ -35,6 +37,7 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
     @Override
     public void mousePressed(MouseEvent e){
         mode.actionPressed(e, handler);
+        vue.repaint();
     }
 
     @Override 
@@ -47,6 +50,7 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
         // int hauteur = Math.abs(yFin - yDepart);
 
         mode.actionReleased(e, handler);
+        vue.repaint();
 
         // if(mode == Mode_RECT){
         //     x = Math.min(xDepart,xFin);
@@ -65,9 +69,8 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
 
     @Override
     public void mouseDragged(MouseEvent e){
-        xCourant = e.getX();
-        yCourant = e.getY();
-        //mettre ici la fonction pour afficher la forme
+        mode.actionDragged(e,handler);
+        vue.repaint();
     }
 
     

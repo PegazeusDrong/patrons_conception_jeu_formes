@@ -7,6 +7,8 @@ import Command.CercleCreateCommand;
 import Command.CommandHandler;
 import Command.RectCreateCommand;
 import environnement.Jeu;
+import mvc.VueJeu;
+
 
 public class ModeCercle extends ModePlacement{
 
@@ -39,6 +41,15 @@ public class ModeCercle extends ModePlacement{
 
         int rayon = (int)Math.sqrt(Math.pow(xFin - xDepart,2) + Math.pow(yFin - yDepart,2));
         handler.execute(new CercleCreateCommand(xDepart, yDepart, rayon), jeu);
+    }
+
+    @Override
+    public void actionDragged(MouseEvent e, CommandHandler handler){
+        int xFin = e.getX();
+        int yFin = e.getY();
+
+        int rayon = (int)Math.sqrt(Math.pow(xFin - xDepart,2) + Math.pow(yFin - yDepart,2));
+        this.jeu.setDraggedCercle(xDepart, yDepart, rayon);
     }
 
     @Override

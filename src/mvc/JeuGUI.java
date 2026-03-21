@@ -49,7 +49,7 @@ public class JeuGUI extends JFrame implements ActionListener{
         this.jeu.ajoutEcouteur(this.vueInfos);
 
 
-        ControleurPlacementPieces controleur = new ControleurPlacementPieces(this.jeu);
+        ControleurPlacementPieces controleur = new ControleurPlacementPieces(this.jeu,this.vue);
         this.vue.addMouseListener(controleur);
         this.vue.addMouseMotionListener(controleur);
 
