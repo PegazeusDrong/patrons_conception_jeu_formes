@@ -57,16 +57,16 @@ public class JeuGUI extends JFrame implements ActionListener{
         this.vue.addMouseListener(controleur);
         this.vue.addMouseMotionListener(controleur);
 
-        JButton RectangleBouton = new JButton("Placer un rectangle");
-        JButton CercleBouton = new JButton("Placer un Cercle");
+        JButton RectangleBouton = new JButton("███");
+        JButton CercleBouton = new JButton("⬤");
 
-        JButton RedoBouton = new JButton("Redo");
-        JButton UndoBouton = new JButton("Undo");
+        JButton RedoBouton = new JButton("↻");
+        JButton UndoBouton = new JButton("↺");
 
         RectangleBouton.addActionListener(e->controleur.setMode(new ModeRectangle(jeu)));
         CercleBouton.addActionListener(e->controleur.setMode(new ModeCercle(jeu)));
-        RedoBouton.addActionListener(e->controleur.RedoAction());
         UndoBouton.addActionListener(e->controleur.UndoAction());
+        RedoBouton.addActionListener(e->controleur.RedoAction());
 
         JPanel boutonsPanel = new JPanel();
         boutonsPanel.add(RectangleBouton);
