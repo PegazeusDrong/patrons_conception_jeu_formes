@@ -6,6 +6,6 @@ import Command.CommandHandler;
 
 public abstract class ModePlacement implements Mode{
     public void actionDragged(MouseEvent e, CommandHandler handler) {
-        System.out.println("Drag n'est pas disponible dans ce mode");
+        System.out.println("Drag n'est pas encore disponible dans ce mode");
     }
 }

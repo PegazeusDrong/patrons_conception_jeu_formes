@@ -40,6 +40,7 @@ public class ModeCercle extends ModePlacement{
         int yFin = e.getY();
 
         int rayon = (int)Math.sqrt(Math.pow(xFin - xDepart,2) + Math.pow(yFin - yDepart,2));
+        this.jeu.setDraggedNull();
         handler.execute(new CercleCreateCommand(xDepart, yDepart, rayon), jeu);
     }
 

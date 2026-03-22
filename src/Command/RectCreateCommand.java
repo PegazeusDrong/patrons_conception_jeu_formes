@@ -1,6 +1,7 @@
 package Command;
 
 import environnement.Jeu;
+import forme.Rectangle;
 
 public class RectCreateCommand implements OperationCommand{
     private int x;
@@ -8,6 +9,7 @@ public class RectCreateCommand implements OperationCommand{
     private int hauteur;
     private int largeur;
 
+    private Rectangle r;
 
     public RectCreateCommand(int x, int y, int hauteur, int largeur){
         this.x = x;
@@ -18,13 +20,17 @@ public class RectCreateCommand implements OperationCommand{
     
     @Override
     public void operate(Jeu jeu) {
-        jeu.placerRectangleJoueur(x, y, hauteur, largeur);
+        this.r = jeu.placerRectangleJoueur(x, y, hauteur, largeur);
     }
 
     @Override
     public void compensate(Jeu jeu) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'compensate'");
+        if (this.r != null){
+            jeu.removeFormeJoueur(this.r);
+        }
+        else{
+            System.out.println("Erreur lors de la suppression du rectangle");
+        }
     }
     
 }

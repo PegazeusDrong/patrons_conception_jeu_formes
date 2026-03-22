@@ -1,6 +1,9 @@
 package mvc;
 
 import javax.swing.*;
+
+import Command.CommandHandler;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.event.ActionEvent.*;
@@ -11,6 +14,7 @@ import optionsMode.ModeCercle;
 import optionsMode.ModeRectangle;
 
 public class JeuGUI extends JFrame implements ActionListener{
+
 
     public Jeu jeu;
     public VueJeu vue;
@@ -56,12 +60,19 @@ public class JeuGUI extends JFrame implements ActionListener{
         JButton RectangleBouton = new JButton("Placer un rectangle");
         JButton CercleBouton = new JButton("Placer un Cercle");
 
+        JButton RedoBouton = new JButton("Redo");
+        JButton UndoBouton = new JButton("Undo");
+
         RectangleBouton.addActionListener(e->controleur.setMode(new ModeRectangle(jeu)));
         CercleBouton.addActionListener(e->controleur.setMode(new ModeCercle(jeu)));
+        RedoBouton.addActionListener(e->controleur.RedoAction());
+        UndoBouton.addActionListener(e->controleur.UndoAction());
 
         JPanel boutonsPanel = new JPanel();
         boutonsPanel.add(RectangleBouton);
         boutonsPanel.add(CercleBouton);
+        boutonsPanel.add(RedoBouton);
+        boutonsPanel.add(UndoBouton);
         boutonsPanel.add(this.vueInfos);
         this.add(boutonsPanel,BorderLayout.NORTH);
 

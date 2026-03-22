@@ -73,6 +73,14 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
         vue.repaint();
     }
 
-    
+    public void RedoAction(){
+        this.handler.redo(this.jeu);
+        this.jeu.fireChangement();
+    }
+
+    public void UndoAction(){
+        this.handler.undo(this.jeu);
+        this.jeu.fireChangement();
+    }
 
 }
