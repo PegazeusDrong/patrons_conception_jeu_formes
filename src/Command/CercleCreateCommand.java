@@ -2,7 +2,7 @@ package Command;
 
 import environnement.Jeu;
 import forme.Cercle;
-import forme.Forme;
+
 
 public class CercleCreateCommand implements OperationCommand{
     private int x;

@@ -23,6 +23,12 @@ public class GroupeFormes extends AbstractModeleEcoutable{
         this.listeFormes.remove(f);
     }
 
+    public Forme delForme(int x, int y){
+        Forme f = this.getFormeWithCoor(x, y);
+        this.listeFormes.remove(f);
+        return f;
+    }
+
     public void afficheListeFormes(){
         for(Forme f : this.listeFormes){
             f.afficheForme();
@@ -53,6 +59,14 @@ public class GroupeFormes extends AbstractModeleEcoutable{
         return true;
     }
 
+    public Forme getFormeWithCoor(int x, int y){
+        for(Forme f : this.listeFormes){
+            if(f.contient(x, y)){
+                return f;
+            }
+        }
+        return null;
+    }
     
 
 }

@@ -1,7 +1,5 @@
 package forme;
 
-import java.util.*;
-
 import mvc.AbstractModeleEcoutable;
 
 public class Cercle extends AbstractModeleEcoutable implements Forme{
@@ -103,6 +101,13 @@ public class Cercle extends AbstractModeleEcoutable implements Forme{
     public void setRayon(int rayon){
         this.rayon = rayon;
         this.fireChangement();
+    }
+
+
+    @Override
+    public boolean contient(int x, int y) {
+        System.out.println("Forme cercle cliquée");
+        return Math.pow(x - this.getX(),2) + Math.pow(y - this.getY(),2) <= Math.pow(this.getRayon(),2);
     }
     
 }

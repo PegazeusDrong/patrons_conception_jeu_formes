@@ -79,7 +79,7 @@ public class Jeu extends AbstractModeleEcoutable{
     ////
     // gestion de placement des formes
 
-    public Cercle placerCercleJoueur(int x,int y, int rayon){
+    public Cercle placerCercleJoueur(int x,int y, double rayon){
         if(this.nbCerclesJoueur > 0){
             if(rayon >= 1){
                 Cercle c = new Cercle(x, y, rayon);
@@ -105,6 +105,23 @@ public class Jeu extends AbstractModeleEcoutable{
         }
         this.fireChangement();
     }
+
+    public Forme removeFormeJoueur(int x, int y){
+        Forme f = this.formesJoueur.delForme(x, y);
+        if (f instanceof Cercle){
+            this.nbCerclesJoueur++;
+        }
+        if (f instanceof Rectangle){
+            this.nbRectanglesJoueur++;
+        }
+        this.fireChangement();
+        return f;
+    }
+
+    public Forme getFormeJoueur(int x, int y){
+        return this.formesJoueur.getFormeWithCoor(x, y);
+    }
+
 
     public Rectangle placerRectangleJoueur(int x,int y,int h,int l){
         if(this.nbRectanglesJoueur > 0){

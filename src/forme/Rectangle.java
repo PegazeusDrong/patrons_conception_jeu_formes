@@ -127,4 +127,12 @@ public class Rectangle extends AbstractModeleEcoutable implements Forme{
         return this.largeur;
     }
 
+
+
+    @Override
+    public boolean contient(int x, int y) {
+        System.out.println("Forme rectangle cliquée");
+        return this.hg_x <= x && x <= this.getXBD() && this.hg_y <= y && y <= this.getYBD();
+    }
+
 }

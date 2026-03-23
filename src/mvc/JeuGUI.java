@@ -12,6 +12,7 @@ import environnement.*;
 import optionsMode.Mode;
 import optionsMode.ModeCercle;
 import optionsMode.ModeRectangle;
+import optionsMode.ModeSupp;
 
 public class JeuGUI extends JFrame implements ActionListener{
 
@@ -48,7 +49,7 @@ public class JeuGUI extends JFrame implements ActionListener{
 
         // Vues et coordinations avec le jeu
         this.vue = new VueJeu(this.jeu);
-        this.vueInfos = new VueInfos(jeu);
+        this.vueInfos = new VueInfos(this.jeu);
         this.jeu.ajoutEcouteur(this.vue);
         this.jeu.ajoutEcouteur(this.vueInfos);
 
@@ -63,17 +64,21 @@ public class JeuGUI extends JFrame implements ActionListener{
         JButton RedoBouton = new JButton("↻");
         JButton UndoBouton = new JButton("↺");
 
+        JButton SuppButton = new JButton("🗑");
+
         RectangleBouton.addActionListener(e->controleur.setMode(new ModeRectangle(jeu)));
         CercleBouton.addActionListener(e->controleur.setMode(new ModeCercle(jeu)));
-        UndoBouton.addActionListener(e->controleur.UndoAction());
         RedoBouton.addActionListener(e->controleur.RedoAction());
+        UndoBouton.addActionListener(e->controleur.UndoAction());
+        SuppButton.addActionListener(e->controleur.setMode(new ModeSupp(jeu)));
 
         JPanel boutonsPanel = new JPanel();
         boutonsPanel.add(RectangleBouton);
         boutonsPanel.add(CercleBouton);
-        boutonsPanel.add(RedoBouton);
-        boutonsPanel.add(UndoBouton);
+        boutonsPanel.add(SuppButton);
         boutonsPanel.add(this.vueInfos);
+        boutonsPanel.add(UndoBouton);
+        boutonsPanel.add(RedoBouton);
         this.add(boutonsPanel,BorderLayout.NORTH);
 
         this.add(this.vue, BorderLayout.CENTER);

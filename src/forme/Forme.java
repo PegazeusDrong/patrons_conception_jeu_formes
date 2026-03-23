@@ -7,4 +7,5 @@ public interface Forme extends ModeleEcoutable{
     public boolean touch(Forme f);
     public double getAire();
     public String toString();
+    public boolean contient(int x, int y);
 }
