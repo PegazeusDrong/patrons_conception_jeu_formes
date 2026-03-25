@@ -11,6 +11,7 @@ import java.awt.event.ActionEvent.*;
 import environnement.*;
 import optionsMode.Mode;
 import optionsMode.ModeCercle;
+import optionsMode.ModeMove;
 import optionsMode.ModeRectangle;
 import optionsMode.ModeSupp;
 
@@ -65,12 +66,13 @@ public class JeuGUI extends JFrame implements ActionListener{
         JButton UndoBouton = new JButton("↺");
 
         JButton SuppButton = new JButton("🗑");
-
+        JButton DragButton = new JButton("🖰");
         RectangleBouton.addActionListener(e->controleur.setMode(new ModeRectangle(jeu)));
         CercleBouton.addActionListener(e->controleur.setMode(new ModeCercle(jeu)));
         RedoBouton.addActionListener(e->controleur.RedoAction());
         UndoBouton.addActionListener(e->controleur.UndoAction());
         SuppButton.addActionListener(e->controleur.setMode(new ModeSupp(jeu)));
+        DragButton.addActionListener(e->controleur.setMode(new ModeMove(jeu)));
 
         JPanel boutonsPanel = new JPanel();
         boutonsPanel.add(RectangleBouton);
@@ -78,6 +80,7 @@ public class JeuGUI extends JFrame implements ActionListener{
         boutonsPanel.add(SuppButton);
         boutonsPanel.add(this.vueInfos);
         boutonsPanel.add(UndoBouton);
+        boutonsPanel.add(DragButton);
         boutonsPanel.add(RedoBouton);
         this.add(boutonsPanel,BorderLayout.NORTH);
 

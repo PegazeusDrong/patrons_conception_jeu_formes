@@ -1,11 +1,15 @@
 package optionsMode;
 
 import java.awt.Graphics;
+import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 
+import Command.CercleCreateCommand;
 import Command.CommandHandler;
 import Command.RectCreateCommand;
 import environnement.Jeu;
+import forme.Cercle;
+import forme.Forme;
 import mvc.VueJeu;
 
 public class ModeRectangle extends ModePlacement {
@@ -45,7 +49,10 @@ public class ModeRectangle extends ModePlacement {
         x = Math.min(xDepart,xFin);
         y = Math.min(yDepart, yFin);
         this.jeu.setDraggedNull();
-        handler.execute(new RectCreateCommand(x, y, hauteur, largeur), jeu);
+        if (jeu.isPlacable((Forme) new Rectangle(xDepart, yDepart, largeur, hauteur))){
+            handler.execute(new RectCreateCommand(xDepart, yDepart, largeur, hauteur), jeu);
+            System.out.println("Cercle ajoute au handler");
+        }
 
         
     }

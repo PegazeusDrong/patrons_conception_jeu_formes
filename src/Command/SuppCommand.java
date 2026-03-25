@@ -13,21 +13,11 @@ public class SuppCommand implements OperationCommand{
     }
     @Override
     public void operate(Jeu jeu) {
-        jeu.removeFormeJoueur(f);
+        jeu.removeFormeJoueur(this.f);
     }
     @Override
     public void compensate(Jeu jeu) {
-        if (this.f instanceof Cercle){
-            Cercle c = (Cercle) this.f;
-            this.f = jeu.placerCercleJoueur(c.getX(), c.getY(), c.getRayon());
-        }
-        else if (this.f instanceof Rectangle){
-            Rectangle r = (Rectangle) this.f;
-            this.f = jeu.placerRectangleJoueur(r.getX(), r.getY(), r.getHauteur(), r.getLargeur());
-        } 
-        else{
-            System.out.println("Erreur lors de la suppression de la forme");
-        }
+        jeu.addFormeJoueur(this.f);
     }
     
 }

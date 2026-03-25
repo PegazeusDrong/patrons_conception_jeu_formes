@@ -7,6 +7,8 @@ import Command.CercleCreateCommand;
 import Command.CommandHandler;
 import Command.RectCreateCommand;
 import environnement.Jeu;
+import forme.Cercle;
+import forme.Forme;
 import mvc.VueJeu;
 
 
@@ -41,7 +43,11 @@ public class ModeCercle extends ModePlacement{
 
         int rayon = (int)Math.sqrt(Math.pow(xFin - xDepart,2) + Math.pow(yFin - yDepart,2));
         this.jeu.setDraggedNull();
-        handler.execute(new CercleCreateCommand(xDepart, yDepart, rayon), jeu);
+        if (jeu.isPlacable((Forme) new Cercle(xDepart, yDepart, rayon))){
+            handler.execute(new CercleCreateCommand(xDepart, yDepart, rayon), jeu);
+            System.out.println("Cercle ajoute au handler");
+        }
+
     }
 
     @Override

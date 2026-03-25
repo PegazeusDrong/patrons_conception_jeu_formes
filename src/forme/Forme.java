@@ -8,4 +8,5 @@ public interface Forme extends ModeleEcoutable{
     public double getAire();
     public String toString();
     public boolean contient(int x, int y);
+    public void setCoord(int x, int y);
 }
