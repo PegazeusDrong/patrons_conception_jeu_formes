@@ -1,10 +1,12 @@
 package mvc;
 
 import environnement.Jeu;
+import StrategyPlacement.*;
 
 public class Main {
     public static void main(String[] args) {
-        Jeu jeu = new Jeu(1000,1000);
+        StrategyPlacement strat = new PreparedStrategyPlacement();
+        Jeu jeu = new Jeu(strat);
         JeuGUI jdg = new JeuGUI(jeu);
     }
 }

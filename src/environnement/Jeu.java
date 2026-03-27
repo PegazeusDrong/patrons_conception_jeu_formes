@@ -3,6 +3,8 @@ package environnement;
 import forme.*;
 import mvc.*;
 import java.util.*;
+import StrategyPlacement.*;
+
 
 public class Jeu extends AbstractModeleEcoutable{
 
@@ -13,13 +15,15 @@ public class Jeu extends AbstractModeleEcoutable{
     private int nbRectanglesJoueur;
     private int nbCerclesJoueur;
 
-    private int hauteurJeu = 100;
-    private int largeurJeu = 100;
+    private int hauteurJeu = 1000;
+    private int largeurJeu = 1000;
 
     private boolean estJeuFini = false;
 
     // gestion d'une piece a placer (mode dragged)
     private Forme draggedForme = null;
+
+    private StrategyPlacement strategy = new RandomStrategyPlacement();
 
     
     public Jeu(){
@@ -31,6 +35,12 @@ public class Jeu extends AbstractModeleEcoutable{
         this.hauteurJeu = hauteurJeu;
         this.largeurJeu = largeurJeu;
         this.formesObstacles = new GroupeFormes();
+        this.init();
+    }
+
+    public Jeu(StrategyPlacement str){
+        this.formesObstacles = new GroupeFormes();
+        this.strategy = str;
         this.init();
     }
 
@@ -49,27 +59,7 @@ public class Jeu extends AbstractModeleEcoutable{
     }
 
     private void genererObstacles(){
-        this.genererObstacles(2,4);
-    }
-    private void genererObstacles(int nbRectangle,int nbCercles){
-        // pt gerer les non colisions entre les pieces obstacles
-        // séparer en une strategie plus tard via le pattern eponyme
-        for(int i = 0;i < nbRectangle;i++){
-            int randomHauteur = (int)(Math.random() * (hauteurJeu / 2));
-            int randomLargeur = (int)(Math.random() * (largeurJeu / 2));
-            int randomX = (int)(Math.random() * (largeurJeu - randomLargeur));
-            int randomY = (int)(Math.random() * (hauteurJeu - randomHauteur));
-            Rectangle r = new Rectangle(randomX,randomY,randomHauteur,randomLargeur);
-            this.formesObstacles.addForme(r);
-        }
-        for(int j = 0;j < nbCercles;j++){
-            int randomRayon = (int)(Math.random() * (Math.min(hauteurJeu,largeurJeu) / 2));
-            int randomX = (int)(Math.random() * (largeurJeu - randomRayon));
-            int randomY = (int)(Math.random() * (hauteurJeu - randomRayon));
-            Cercle c = new Cercle(randomX, randomY, randomRayon);
-            this.formesObstacles.addForme(c);
-        }
-        
+        this.strategy.execute(this);
     }
 
     public void afficheObstacles(){
@@ -79,17 +69,25 @@ public class Jeu extends AbstractModeleEcoutable{
     ////
     // gestion de placement des formes
     
-        public void addFormeJoueur(Forme f) {
-                if (this.formesJoueur.isPlacable(f)){
-                this.formesJoueur.addForme(f);
-                if (f instanceof Cercle){
-                    this.nbCerclesJoueur--;
-                }
-                if (f instanceof Rectangle){
-                    this.nbRectanglesJoueur--;
-                }
-                this.fireChangement();
+    public void addFormeJoueur(Forme f) {
+        if (this.formesJoueur.isPlacable(f)){
+            this.formesJoueur.addForme(f);
+            if (f instanceof Cercle){
+                this.nbCerclesJoueur--;
             }
+            if (f instanceof Rectangle){
+                this.nbRectanglesJoueur--;
+            }
+            this.fireChangement();
+        }
+
+    }
+
+    public void addFormeObstacles(Forme f) {
+        if (this.formesObstacles.isPlacable(f)){
+            this.formesObstacles.addForme(f);
+            this.fireChangement();
+        }
 
     }
         

@@ -36,8 +36,7 @@ public class ModeSupp implements Mode{
 
     @Override
     public void paint(Graphics g) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'paint'");
+        return;
     }
     
 }
