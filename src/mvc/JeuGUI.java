@@ -58,6 +58,7 @@ public class JeuGUI extends JFrame implements ActionListener{
         ControleurPlacementPieces controleur = new ControleurPlacementPieces(this.jeu,this.vue);
         this.vue.addMouseListener(controleur);
         this.vue.addMouseMotionListener(controleur);
+        this.vue.setController(controleur);
 
         JButton RectangleBouton = new JButton("███");
         JButton CercleBouton = new JButton("⬤");

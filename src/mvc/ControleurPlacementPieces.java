@@ -34,6 +34,10 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
         this.mode = mode;
     }
 
+    public Mode getMode(){
+        return this.mode;
+    }
+
     @Override
     public void mousePressed(MouseEvent e){
         mode.actionPressed(e, handler);
@@ -42,29 +46,9 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
 
     @Override 
     public void mouseReleased(MouseEvent e){
-        // placement = false;
-        // int xFin = e.getX();
-        // int yFin = e.getY();
-
-        // int largeur = Math.abs(xFin - xDepart);
-        // int hauteur = Math.abs(yFin - yDepart);
 
         mode.actionReleased(e, handler);
         vue.repaint();
-
-        // if(mode == Mode_RECT){
-        //     x = Math.min(xDepart,xFin);
-        //     y = Math.min(yDepart, yFin);
-        //     jeu.placerRectangleJoueur(x, y, hauteur, largeur);
-        // }
-        //else if(mode == Mode_CERCLE){
-        //     x = (xDepart + xFin) / 2;
-        //     y = (yDepart + yFin) / 2;
-        //     int rayon = (int)Math.sqrt(Math.pow(xFin - xDepart,2) + Math.pow(yFin - yDepart,2));
-        //     //int rayon = Math.max(largeur,hauteur);
-        //     jeu.placerCercleJoueur(x, y, rayon /2);
-        // }
-
     }
 
     @Override

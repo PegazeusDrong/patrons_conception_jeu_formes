@@ -5,15 +5,14 @@ import forme.Rectangle;
 import forme.*;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
-import java.awt.event.ActionEvent.*;
-
+import optionsMode.*;
 
 public class VueJeu extends JPanel implements EcouteurModele{
 
     private Jeu jeu;
     private int h_DIM = 100;
     private int l_DIM = 100;
+    private ControleurPlacementPieces controlPiece;
 
     public VueJeu(Jeu jeu){
         this.jeu = jeu;
@@ -48,6 +47,13 @@ public class VueJeu extends JPanel implements EcouteurModele{
         for (Forme j : this.jeu.getFormesPerdus()){
             paintForme(g,j);
         }
+        if(this.controlPiece != null){
+            controlPiece.getMode().paint(g);
+        }
+    }
+
+    public void setController(ControleurPlacementPieces cpp){
+        this.controlPiece = cpp;
     }
 
     private void paintForme(Graphics g, Forme f){

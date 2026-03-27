@@ -1,5 +1,6 @@
 package optionsMode;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 
@@ -52,16 +53,18 @@ public class ModeCercle extends ModePlacement{
 
     @Override
     public void actionDragged(MouseEvent e, CommandHandler handler){
-        int xFin = e.getX();
-        int yFin = e.getY();
+        this.xCourant = e.getX();
+        this.yCourant = e.getY();
 
-        int rayon = (int)Math.sqrt(Math.pow(xFin - xDepart,2) + Math.pow(yFin - yDepart,2));
-        this.jeu.setDraggedCercle(xDepart, yDepart, rayon);
     }
 
     @Override
     public void paint(Graphics g) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'paint'");
+        if(placement){
+            g.setColor(Color.LIGHT_GRAY);
+            int rayon = (int)Math.sqrt(Math.pow(this.xCourant - xDepart,2) + Math.pow(this.yCourant - yDepart,2));
+            g.fillOval(this.xDepart - rayon, this.yDepart - rayon, 2*rayon, 2*rayon);
+        }
+        
     }
 }
