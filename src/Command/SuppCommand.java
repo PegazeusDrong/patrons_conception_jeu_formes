@@ -1,13 +1,17 @@
 package Command;
 
 import environnement.Jeu;
-import forme.Cercle;
 import forme.Forme;
-import forme.Rectangle;
-
+/**
+ * Commande permettant de supprimer une forme
+ */
 public class SuppCommand implements OperationCommand{
     private Forme f;
     
+    /**
+     * Constructeur de la commande de suppression
+     * @param f la forme supprimée
+     */
     public SuppCommand(Forme f){
         this.f = f;
     }

@@ -14,6 +14,10 @@ public class ModeMove implements Mode {
     private int y_previous;
     private Forme f;
 
+    /**
+     * Constructeur du mode Move 
+     * @param jeu le jeu
+     */
     public ModeMove(Jeu jeu) {
         this.jeu = jeu;
     }

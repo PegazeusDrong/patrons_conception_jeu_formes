@@ -7,6 +7,7 @@ public class RandomStrategyPlacement implements StrategyPlacement{
 
 
 
+    @Override
     public void execute(Jeu jeu){
         for(int i = 0;i < 2;i++){
             int randomHauteur = (int)(Math.random() * (jeu.getHauteurJeu() / 2));

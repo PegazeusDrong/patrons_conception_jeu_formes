@@ -6,12 +6,9 @@ import java.awt.event.MouseEvent;
 
 import Command.CercleCreateCommand;
 import Command.CommandHandler;
-import Command.RectCreateCommand;
 import environnement.Jeu;
 import forme.Cercle;
 import forme.Forme;
-import mvc.VueJeu;
-
 
 public class ModeCercle extends ModePlacement{
 
@@ -24,6 +21,10 @@ public class ModeCercle extends ModePlacement{
     private int yCourant;
     private boolean placement = false;
 
+    /**
+     * Constructeur du mode Cercle sur le jeu 
+     * @param jeu le jeu
+     */
     public ModeCercle(Jeu jeu) {
         this.jeu = jeu;
     }

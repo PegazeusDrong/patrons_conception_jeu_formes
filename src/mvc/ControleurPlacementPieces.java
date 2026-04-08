@@ -10,7 +10,7 @@ import Command.*;
 
 public class ControleurPlacementPieces extends MouseAdapter implements MouseMotionListener {
 
-    private Mode mode; // remplacer ce truc par des STATES
+    private Mode mode;
 
     private Jeu jeu;
     private VueJeu vue;
@@ -24,16 +24,29 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
 
     private CommandHandler handler = new CommandHandler();
 
+    /**
+     * Constructeur de ControleurPlacementPieces
+     * @param jeu le jeu
+     * @param vue la vue
+     */
     public ControleurPlacementPieces(Jeu jeu,VueJeu vue){
         this.jeu = jeu;
         this.mode = new ModeRectangle(jeu);
         this.vue = vue;
     }
 
+    /**
+     * Defini le mode
+     * @param mode Le mode
+     */
     public void setMode(Mode mode){
         this.mode = mode;
     }
 
+    /**
+     * Renvoie le mode
+     * @return Le mode
+     */
     public Mode getMode(){
         return this.mode;
     }
@@ -57,11 +70,17 @@ public class ControleurPlacementPieces extends MouseAdapter implements MouseMoti
         vue.repaint();
     }
 
+    /**
+     * Annule l'action precedente (enregistrer dans le handler) et actualise la vue
+     */
     public void RedoAction(){
         this.handler.redo(this.jeu);
         this.jeu.fireChangement();
     }
 
+    /**
+     * Annule l'annulation (desannule en gros) de l'action et actualise la vue
+     */
     public void UndoAction(){
         this.handler.undo(this.jeu);
         this.jeu.fireChangement();

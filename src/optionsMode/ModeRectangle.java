@@ -9,7 +9,6 @@ import Command.RectCreateCommand;
 import environnement.Jeu;
 import forme.Rectangle;
 import forme.Forme;
-import mvc.VueJeu;
 
 public class ModeRectangle extends ModePlacement {
 
@@ -22,6 +21,10 @@ public class ModeRectangle extends ModePlacement {
     private int yCourant;
     private boolean placement = false;
 
+    /**
+     * Constructeur du mode rectangle sur le jeu jeu
+     * @param jeu le jeu
+     */
     public ModeRectangle(Jeu jeu) {
         this.jeu = jeu;
     }

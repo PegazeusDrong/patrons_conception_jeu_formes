@@ -2,8 +2,6 @@ package optionsMode;
 
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
-
-import Command.CercleCreateCommand;
 import Command.CommandHandler;
 import Command.SuppCommand;
 import environnement.Jeu;
@@ -12,6 +10,10 @@ public class ModeSupp implements Mode{
 
     private Jeu jeu;
     
+    /**
+     * Constructeur du mode suppression
+     * @param jeu le jeu
+     */
     public ModeSupp(Jeu jeu) {
         this.jeu = jeu;
     }

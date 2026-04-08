@@ -10,10 +10,18 @@ public class FileStrategyPlacement implements StrategyPlacement{
 
     private List<Forme> current = new ArrayList<>();
 
+    /**
+     * Constructeur 
+     * @param filename le chemin vers le fichier 
+     */
     public FileStrategyPlacement(String filename){
         chargerFichier(filename);
     }
 
+    /**
+     * Charge un fichier de formes
+     * @param filename le chemin vers le fichier
+     */
     private void chargerFichier(String filename){
         
         try(BufferedReader br = new BufferedReader(new FileReader(filename))){
@@ -47,6 +55,7 @@ public class FileStrategyPlacement implements StrategyPlacement{
         }
     }
 
+    @Override
     public void execute(Jeu jeu){
         for (Forme f : current){
             jeu.addFormeObstacles(f);

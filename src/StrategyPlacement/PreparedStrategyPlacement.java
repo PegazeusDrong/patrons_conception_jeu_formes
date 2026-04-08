@@ -5,8 +5,7 @@ import forme.*;
 
 public class PreparedStrategyPlacement implements StrategyPlacement{
 
-    public PreparedStrategyPlacement(){}
-
+    @Override
     public void execute(Jeu jeu){
         int largeur = jeu.getLargeurJeu();
         int hauteur = jeu.getHauteurJeu();

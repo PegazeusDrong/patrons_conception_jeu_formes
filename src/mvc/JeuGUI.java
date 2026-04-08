@@ -31,6 +31,10 @@ public class JeuGUI extends JFrame implements ActionListener{
     private JButton CercleBouton;
     private ControleurPlacementPieces controleur;
     
+    /**
+     * Constructeur de la fenêtre de jeu
+     * @param jeu le jeu
+     */
     public JeuGUI(Jeu jeu){
         super();
         this.jeu = jeu;
@@ -38,12 +42,18 @@ public class JeuGUI extends JFrame implements ActionListener{
         
     }
 
+    /**
+     * Constructeur de la fenêtre de jeu avec un jeu par defaut
+     */
     public JeuGUI(){
         super();
         this.jeu = new Jeu();
         this.init();
     }
 
+    /**
+     * Initialise le jeu
+     */
     private void init(){
         this.h_DIM = this.jeu.getHauteurJeu();
         this.l_DIM = this.jeu.getLargeurJeu();
@@ -94,7 +104,7 @@ public class JeuGUI extends JFrame implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e){
-
+        return;
     }
 
 }
