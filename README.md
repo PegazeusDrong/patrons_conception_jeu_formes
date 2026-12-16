@@ -1,4 +1,4 @@
-# Jeu des Formes Généreuses — Patrons de Conception
+# Jeu des Formes — Patrons de Conception
 
 Application interactive en Java (Swing) développée autour de plusieurs **patrons de conception orientés objet** : l'utilisateur manipule des formes géométriques (cercles, rectangles, groupes de formes) sur un plateau en évitant des obstacles et en optimisant l'aire couverte.
 
